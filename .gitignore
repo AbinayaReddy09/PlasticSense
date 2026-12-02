@@ -1,0 +1,26 @@
+# Virtual Environment & Python Cache
+.venv/
+venv/
+env/
+__pycache__/
+*.py[cod]
+
+# Heavy Training Datasets & Model Run Outputs
+prepared_dataset/
+prepared_dataset_v2/
+prepared_dataset_v3/
+train/
+non_plastic_images/
+non_plastic_test/
+runs/
+PlasticSense_starter_*/
+
+# Local Databases & Environment Secrets
+*.db
+*.sqlite3
+.env
+
+# OS & VS Code Files
+.DS_Store
+Thumbs.db
+.vscode/

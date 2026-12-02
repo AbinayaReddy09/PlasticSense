@@ -1,0 +1,719 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>PlasticSense | Smart Recycling Platform</title>
+<style>
+:root{--green:#16845b;--dark:#0d563e;--mint:#eaf7ef;--ink:#18352a;--muted:#708078;--border:#e2ebe5;--bg:#f7faf7;--white:#fff;--red:#b9382b;--amber:#986515}
+*{box-sizing:border-box}body{margin:0;font-family:"Segoe UI",Arial,sans-serif;background:var(--bg);color:var(--ink)}button,input,select{font:inherit}button{cursor:pointer;transition:.18s}button:disabled{opacity:.55;cursor:not-allowed}
+header{display:flex;justify-content:space-between;align-items:center;padding:16px 6%;background:#fff;border-bottom:1px solid var(--border);position:sticky;top:0;z-index:5}.brand{display:flex;align-items:center;gap:11px;font-size:22px;font-weight:800}.brand-icon{display:grid;place-items:center;width:42px;height:42px;border-radius:13px;background:var(--green);color:#fff;font-size:24px}.brand span:last-child{color:var(--green)}.status{font-size:13px;color:var(--muted);display:flex;align-items:center;gap:8px}.dot{width:9px;height:9px;border-radius:50%;background:#d65a48}
+main{width:min(1180px,92%);margin:28px auto 50px}.hero{display:flex;align-items:center;justify-content:space-between;gap:20px;margin-bottom:25px}.eyebrow{display:inline-block;background:var(--mint);color:var(--dark);border-radius:20px;padding:7px 12px;font-size:11px;font-weight:800;letter-spacing:.8px;text-transform:uppercase}h1{font-size:clamp(28px,4vw,42px);margin:12px 0 7px;letter-spacing:-1px}h1 span{color:var(--green)}.hero p{margin:0;color:var(--muted);line-height:1.6;max-width:700px;font-size:14px}.demo-tag{background:#fff7e8;border:1px solid #f0dfbd;color:#79551a;border-radius:12px;padding:12px 14px;font-size:12px;max-width:230px;line-height:1.5}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:22px}.stat,.card{background:#fff;border:1px solid var(--border);border-radius:17px;box-shadow:0 7px 24px #14462d08}.stat{padding:18px}.stat .symbol{font-size:22px}.stat small{display:block;color:var(--muted);margin:9px 0 5px;font-size:12px}.stat strong{font-size:25px}.stat em{display:block;font-style:normal;color:var(--muted);font-size:11px;margin-top:5px}
+.layout{display:grid;grid-template-columns:1fr 1fr;gap:18px;align-items:start}.card{padding:22px;margin-bottom:18px;min-width:0}.heading{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:17px}h2{font-size:18px;margin:0}.step{font-size:11px;color:var(--green);font-weight:800}.drop{border:2px dashed #c9dfd0;border-radius:14px;min-height:175px;padding:18px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;background:#f8fcf9;gap:8px}.drop .big{font-size:30px}.drop p{margin:0;color:var(--muted);font-size:12px}.preview{display:none;max-width:100%;max-height:250px;object-fit:contain;border-radius:10px}.buttons{display:flex;gap:9px;flex-wrap:wrap;margin-top:13px}.btn{border:0;border-radius:10px;padding:11px 14px;font-size:13px;font-weight:750}.primary{background:var(--green);color:#fff}.primary:hover{background:var(--dark)}.secondary{background:var(--mint);color:var(--dark);border:1px solid #d4eadd}.outline{background:#fff;border:1px solid var(--border);color:var(--ink)}.btn.full{flex:1}.hint{font-size:11px;line-height:1.6;color:var(--muted);margin:12px 0 0}.message{margin-top:12px;padding:11px;border-radius:10px;background:#f2f6f2;color:#50645a;font-size:12px;line-height:1.5;overflow-wrap:anywhere}.message.error{background:#fff0ed;color:#9c3024}.message.success{background:#edf8ef;color:#23613d}.hidden{display:none!important}
+.detection-preview{position:relative;width:100%;margin:0 0 12px;border:1px solid var(--border);border-radius:12px;overflow:hidden;background:#17251e}.detection-preview img{display:block;width:100%;height:auto}.detection-preview svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}.detection-caption{font-size:11px;color:var(--muted);margin:0 0 12px;line-height:1.5}.resultbox{background:var(--mint);border-radius:13px;padding:16px;margin-bottom:12px}.label{font-size:10px;text-transform:uppercase;letter-spacing:1px;font-weight:800;color:var(--dark)}.result-type{font-size:29px;font-weight:850;margin:5px 0}.confrow{display:flex;justify-content:space-between;font-size:12px;font-weight:700;margin-top:14px}.bar{height:8px;background:#d5e9db;border-radius:20px;overflow:hidden;margin-top:7px}.barfill{height:100%;background:var(--green);width:0}.detail{padding:12px 0;border-bottom:1px solid var(--border)}.detail small{display:block;color:var(--muted);font-size:11px;margin-bottom:4px}.detail strong{font-size:13px;line-height:1.5}.field{display:flex;flex-direction:column;gap:6px;margin:12px 0}.field label{font-size:12px;font-weight:750}.field input,.field select{width:100%;border:1px solid #d7e3da;border-radius:9px;padding:11px;background:#fff;color:var(--ink)}.stages{display:grid;gap:9px;margin:14px 0}.stage{display:flex;align-items:center;gap:10px;padding:11px;border:1px solid var(--border);border-radius:10px;font-size:13px}.stage .stage-icon{display:grid;place-items:center;width:28px;height:28px;background:var(--mint);border-radius:8px}.pill{font-size:10px;border-radius:20px;padding:5px 8px;background:#f0f3f0;color:#5e6b63;font-weight:800;margin-left:auto}.pill.green{background:var(--mint);color:var(--dark)}.history-item{padding:13px 0;border-bottom:1px solid var(--border);display:flex;justify-content:space-between;gap:10px;font-size:12px}.history-item:last-child{border-bottom:0}.history-item small{display:block;color:var(--muted);margin-top:4px;line-height:1.5}.points{color:var(--green);font-weight:800;white-space:nowrap}.empty{color:var(--muted);font-size:12px;padding:14px 0}.wallet-highlight{background:linear-gradient(135deg,#0d563e,#16845b);color:#fff;border-radius:14px;padding:18px;display:flex;align-items:center;justify-content:space-between;gap:15px}.wallet-highlight small{opacity:.85}.wallet-highlight strong{display:block;font-size:29px;margin-top:4px}.wallet-highlight .cash{text-align:right}.wallet-highlight .cash strong{font-size:21px}.mini-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:12px}.mini{background:#f7faf7;border:1px solid var(--border);border-radius:11px;padding:13px}.mini small{display:block;color:var(--muted);font-size:11px}.mini strong{display:block;font-size:17px;margin-top:5px}footer{text-align:center;color:var(--muted);font-size:11px;padding:24px;border-top:1px solid var(--border);background:#fff}
+@media(max-width:850px){.stats{grid-template-columns:repeat(2,1fr)}.layout{grid-template-columns:1fr}.hero{align-items:flex-start;flex-direction:column}.demo-tag{max-width:none}}@media(max-width:440px){header{padding:13px 4%}.status{font-size:10px}.brand{font-size:19px}.stats{gap:8px}.stat{padding:13px}.stat strong{font-size:21px}.card{padding:16px}}
+
+/* Landing page, role-based demo login and evaluation section */
+.site-nav{display:flex;justify-content:space-between;align-items:center;padding:17px 6%;background:#fff;border-bottom:1px solid var(--border);gap:18px}
+.site-nav .navlinks{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.site-nav a{color:var(--ink);text-decoration:none;font-size:13px;font-weight:700;padding:9px 11px;border-radius:9px}
+.site-nav a:hover{background:var(--mint)}
+.landing{width:min(1180px,92%);margin:30px auto 55px}
+.landing-hero{display:grid;grid-template-columns:1.15fr .85fr;gap:30px;align-items:center;padding:36px 0 42px}
+.landing-hero h1{font-size:clamp(36px,5vw,60px);line-height:1.08;max-width:700px}
+.landing-hero p{font-size:16px;line-height:1.8;color:var(--muted);max-width:650px}
+.hero-art{background:linear-gradient(145deg,#eaf7ef,#f8fcf9);border:1px solid var(--border);border-radius:28px;min-height:290px;display:grid;place-items:center;text-align:center;padding:28px}
+.hero-art .recycle{font-size:100px;line-height:1.2}
+.hero-art strong{font-size:21px;display:block;margin:14px 0 8px}
+.hero-art p{font-size:13px;margin:0}
+.section-title{text-align:center;margin:22px auto 26px;max-width:700px}
+.section-title p{color:var(--muted);line-height:1.7;font-size:14px}
+.feature-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.feature{background:#fff;border:1px solid var(--border);border-radius:16px;padding:22px;box-shadow:0 7px 24px #14462d08}
+.feature .feature-icon{font-size:27px}
+.feature h3{font-size:16px;margin:13px 0 8px}
+.feature p{font-size:13px;color:var(--muted);line-height:1.7;margin:0}
+.class-chips{display:flex;justify-content:center;gap:9px;flex-wrap:wrap;margin:20px 0 40px}
+.class-chip{background:#fff;border:1px solid var(--border);border-radius:999px;padding:9px 13px;font-size:12px;font-weight:800;color:var(--dark)}
+.cta-panel{background:linear-gradient(135deg,#0d563e,#16845b);color:#fff;padding:30px;border-radius:20px;display:flex;justify-content:space-between;align-items:center;gap:18px;margin-top:34px}
+.cta-panel p{margin:8px 0 0;color:#e0f2e7;font-size:13px;line-height:1.6}
+.cta-panel .btn{background:#fff;color:var(--dark);white-space:nowrap}
+.auth-page{width:min(1000px,92%);margin:38px auto 60px;display:grid;grid-template-columns:1fr 1fr;gap:22px;align-items:stretch}
+.auth-intro,.auth-card{border:1px solid var(--border);border-radius:20px;padding:30px;background:#fff;box-shadow:0 7px 24px #14462d08}
+.auth-intro{background:linear-gradient(145deg,#eaf7ef,#fff)}
+.auth-intro h1{font-size:35px;line-height:1.15}
+.auth-intro p{color:var(--muted);font-size:14px;line-height:1.8}
+.role-tabs{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:18px 0}
+.role-tab{border:1px solid var(--border);border-radius:10px;background:#fff;padding:12px;font-weight:800;color:var(--ink)}
+.role-tab.active{background:var(--mint);border-color:#a6d8ba;color:var(--dark)}
+.auth-card h2{font-size:23px;margin-bottom:7px}
+.auth-card .subtext{font-size:12px;color:var(--muted);line-height:1.6}
+.auth-card .field{margin:16px 0}
+.auth-foot{text-align:center;font-size:12px;color:var(--muted);margin-top:15px}
+.auth-message{font-size:12px;line-height:1.6;margin-top:12px;padding:11px;border-radius:10px;background:#fff7e8;color:#79551a}
+.dashboard-topline{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;background:#fff;padding:12px 6%;border-bottom:1px solid var(--border)}
+.dashboard-topline p{margin:0;font-size:12px;color:var(--muted)}
+.eval-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:14px 0}
+.eval-stat{padding:14px;border:1px solid var(--border);border-radius:12px;background:#f8fcf9}
+.eval-stat small{display:block;color:var(--muted);font-size:11px;margin-bottom:7px}
+.eval-stat strong{font-size:21px;overflow-wrap:anywhere}
+.eval-table-wrap{width:100%;overflow-x:auto}
+.eval-table{width:100%;border-collapse:collapse;font-size:12px;margin-top:12px}
+.eval-table th,.eval-table td{padding:10px 8px;text-align:left;border-bottom:1px solid var(--border);white-space:nowrap}
+.eval-table th{color:var(--dark);background:#f3f8f4}
+.eval-table input{width:65px;padding:7px;border:1px solid var(--border);border-radius:7px}
+.eval-note{padding:12px;margin-top:12px;border-radius:10px;background:#fff7e8;color:#79551a;font-size:12px;line-height:1.6}
+@media(max-width:800px){.landing-hero,.auth-page{grid-template-columns:1fr}.feature-grid{grid-template-columns:1fr}.cta-panel{align-items:flex-start;flex-direction:column}.hero-art{min-height:220px}}
+@media(max-width:600px){.eval-grid{grid-template-columns:1fr}.site-nav{padding:13px 4%;align-items:flex-start;flex-direction:column}.landing-hero{padding-top:20px}.auth-intro,.auth-card{padding:22px}}
+
+
+.page-view{animation:pageIn .18s ease-out}
+.page-view.hidden{display:none!important}
+.app-nav{display:flex;gap:8px;overflow-x:auto;padding:10px 6%;background:#fff;border-bottom:1px solid var(--border);position:sticky;top:0;z-index:4}
+.app-nav-link{flex:0 0 auto;border:1px solid transparent;background:transparent;color:var(--muted);padding:10px 13px;border-radius:9px;font-size:12px;font-weight:750;white-space:nowrap}
+.app-nav-link:hover{background:var(--mint);color:var(--dark)}
+.app-nav-link.active{background:var(--mint);border-color:#d4eadd;color:var(--dark)}
+.page-view>.card{margin-bottom:18px}
+.page-view .layout{display:grid;grid-template-columns:1fr 1fr;gap:18px;align-items:start}
+#page-deposits,#page-rewards,#page-testing{max-width:1000px;margin-left:auto;margin-right:auto}
+#page-deposits>.card,#page-rewards>.card,#page-testing>.card{width:100%}
+@keyframes pageIn{from{opacity:.7;transform:translateY(3px)}to{opacity:1;transform:translateY(0)}}
+@media(max-width:850px){.page-view .layout{grid-template-columns:1fr}.app-nav{padding:9px 4%}}
+</style>
+</head>
+<body>
+<div id="publicApp">
+<nav class="site-nav">
+<div class="brand"><div class="brand-icon">♻</div><div>Plastic<span>Sense</span></div></div>
+<div class="navlinks"><a href="#about">About</a><a href="#how-it-works">How it works</a><a href="#plastic-types">Plastic types</a><button class="btn primary" id="navLoginButton">Login / Get started</button></div>
+</nav>
+<section class="landing" id="homePage">
+<div class="landing-hero">
+<div><span class="eyebrow">Smart waste · Smart rewards</span><h1>Turn plastic waste into a <span>smarter future.</span></h1><p>PlasticSense is an AI-based plastic waste identification and recycling concept. Identify common plastic types, understand suggested recycling routes, track deposits, and explore a points-based reward experience.</p><div class="buttons"><button class="btn primary" id="heroGetStarted">Get Started →</button><a class="btn outline" href="#about" style="text-decoration:none;display:inline-flex;align-items:center">Explore our idea</a></div></div>
+<div class="hero-art"><div><div class="recycle">♻️</div><strong>Identify · Sort · Reward</strong><p>AI-assisted plastic identification with a transparent demo reward journey.</p></div></div>
+</div>
+<section id="about"><div class="section-title"><span class="eyebrow">About PlasticSense</span><h2 style="font-size:27px;margin-top:13px">A smarter way to think about plastic waste</h2><p>Our idea combines computer vision with a guided recycling workflow. The prototype helps users explore how plastic identification, material sorting, deposit records and reward points could work together.</p></div>
+<div class="feature-grid"><article class="feature"><div class="feature-icon">🔍</div><h3>AI identification</h3><p>Upload or capture an image and let the trained model suggest a plastic category and confidence score.</p></article><article class="feature"><div class="feature-icon">♻️</div><h3>Suggested recycling route</h3><p>See a recommended route and illustrative stages based on the predicted material. Always verify the material before processing.</p></article><article class="feature"><div class="feature-icon">🪙</div><h3>Points and history</h3><p>Record demo deposits, track simulated processing, view points, and review reward and redemption history.</p></article></div>
+</section>
+<section id="how-it-works"><div class="section-title"><span class="eyebrow">How it works</span><h2 style="font-size:27px;margin-top:13px">Four simple steps</h2><p>From a plastic image to a traceable software record.</p></div><div class="feature-grid"><article class="feature"><div class="feature-icon">01</div><h3>Upload or capture</h3><p>Take a clear photo of one plastic item.</p></article><article class="feature"><div class="feature-icon">02</div><h3>Review the prediction</h3><p>Check the suggested category, confidence and recycling route.</p></article><article class="feature"><div class="feature-icon">03</div><h3>Record and track</h3><p>Enter weight, save the deposit and follow the simulated workflow.</p></article></div></section>
+<section id="plastic-types"><div class="section-title"><span class="eyebrow">Classification</span><h2 style="font-size:27px;margin-top:13px">Plastic categories in our prototype</h2><p>The model is configured for seven labels. Its prediction is not a chemical test, and performance differs between classes.</p></div><div class="class-chips"><span class="class-chip">PET</span><span class="class-chip">HDPE</span><span class="class-chip">PVC</span><span class="class-chip">LDPE</span><span class="class-chip">PP</span><span class="class-chip">PS</span><span class="class-chip">OTHER</span></div></section>
+<div class="cta-panel"><div><h2>Ready to explore PlasticSense?</h2><p>Sign in to open the interactive dashboard and try the software demo.</p></div><button class="btn" id="ctaLoginButton">Choose login type →</button></div>
+</section>
+<section class="auth-page hidden" id="loginPage">
+<div class="auth-intro"><span class="eyebrow">Welcome to PlasticSense</span><h1 id="authHeading">Your recycling dashboard starts here.</h1><p id="authDescription">Sign in to explore AI identification, deposit tracking and reward points.</p><div class="feature" style="margin-top:22px"><strong>♻️ One platform, two access types</strong><p style="margin-top:8px">Users manage their recycling activity. Administrators have a separate management entry point.</p></div><button class="btn outline" id="backHomeButton" style="margin-top:18px">← Back to home</button></div>
+<div class="auth-card"><h2 id="loginTitle">Sign in</h2><p class="subtext">Choose your access type, then enter your details.</p><div class="role-tabs"><button class="role-tab active" id="userRoleButton" type="button">👤 User login</button><button class="role-tab" id="adminRoleButton" type="button">🛡 Admin login</button></div><form id="loginForm"><div class="field"><label for="loginEmail">Email address</label><input autocomplete="username" id="loginEmail" placeholder="you@example.com" required="" type="email"/></div><div class="field"><label for="loginPassword">Password</label><input autocomplete="current-password" id="loginPassword" minlength="4" placeholder="Enter password" required="" type="password"/></div><button class="btn primary full" id="loginSubmit" type="submit">Continue to dashboard →</button></form><div class="auth-message" id="authMessage">Prototype login only: this page currently demonstrates navigation, not secure authentication. Connect backend authentication before using real accounts.</div><p class="auth-foot">Your role should determine what data and actions you can access.</p></div>
+</section>
+</div>
+<div class="hidden" id="dashboardApp">
+<div class="dashboard-topline"><p id="dashboardWelcome">PlasticSense dashboard</p><div class="buttons" style="margin:0"><button class="btn outline" id="homeNavButton">Home</button><button class="btn secondary" id="switchRoleButton">Switch account</button><button class="btn outline" id="logoutButton">Log out</button></div></div><nav aria-label="PlasticSense pages" class="app-nav" id="appNav"><button class="app-nav-link" data-page="overview" type="button">Home</button><button class="app-nav-link" data-page="classification" type="button">AI Classification</button><button class="app-nav-link" data-page="deposits" type="button">Deposit &amp; Processing</button><button class="app-nav-link" data-page="rewards" type="button">Rewards &amp; Points</button><button class="app-nav-link" data-page="history" type="button">Deposit History</button><button class="app-nav-link" data-page="testing" type="button">AI Testing &amp; Results</button></nav>
+<header>
+<div class="brand"><div class="brand-icon">♻</div><div>Plastic<span>Sense</span></div></div>
+<div class="status"><span class="dot" id="statusDot"></span><span id="statusText">Connecting to API…</span></div>
+</header>
+<main><section class="page-view" id="page-overview"><section class="hero">
+<div><span class="eyebrow">Smart waste · Smart rewards</span><h1>Waste less. <span>Recycle smarter.</span></h1><p>Identify plastic with AI, review a suggested recycling route, record a deposit, follow a simulated processing workflow, and manage reward points.</p></div>
+<div class="demo-tag"><strong>Software demo</strong><br/>Processing statuses and rewards are simulated. No physical recycling or real-money payments are performed.</div>
+</section><section class="stats">
+<div class="stat"><div class="symbol">⚖️</div><small>Total recorded deposits</small><strong id="statDeposits">0</strong><em>deposit records</em></div>
+<div class="stat"><div class="symbol">♻️</div><small>Total recorded weight</small><strong id="statWeight">0 g</strong><em>from saved demo deposits</em></div>
+<div class="stat"><div class="symbol">🪙</div><small>Points balance</small><strong id="statPoints">0</strong><em>available points</em></div>
+<div class="stat"><div class="symbol">💵</div><small>Demo equivalent</small><strong id="statValue">₹0.00</strong><em>50 points = ₹1</em></div>
+</section></section><section class="page-view hidden" id="page-classification"><div class="layout"><div><div class="card">
+<div class="heading"><h2>Analyze your waste</h2><span class="step">STEP 01</span></div>
+<div class="drop" id="dropZone"><div class="big">📷</div><strong id="previewTitle">Choose a plastic image</strong><p id="previewHint">JPG, PNG or WebP · Maximum 10 MB</p><img alt="Selected image preview" class="preview" id="imagePreview"/><label class="btn secondary" for="imageInput" id="chooseLabel">Choose image</label><input accept="image/jpeg,image/png,image/webp" hidden="" id="imageInput" type="file"/></div>
+<div class="buttons"><button class="btn outline full" id="cameraButton">Open camera</button><button class="btn primary full" disabled="" id="analyzeButton">Analyze image →</button></div>
+<div class="hidden" id="cameraBox" style="margin-top:13px">
+  <div id="liveVideoWrap" style="position:relative;width:100%;overflow:hidden;border-radius:10px;background:#17251e">
+    <video autoplay id="cameraVideo" muted playsinline style="display:block;width:100%;max-height:300px;object-fit:contain;background:#17251e"></video>
+    <canvas id="liveOverlay" aria-label="Live plastic detection boxes" style="position:absolute;inset:0;width:100%;height:100%;pointer-events:none"></canvas>
+  </div>
+  <div class="message" id="liveStatus" role="status">Camera ready. Start live detection when you are ready.</div>
+  <div class="buttons">
+    <button class="btn primary full" id="startLiveButton" type="button">Start live detection</button>
+    <button class="btn secondary full" id="captureButton" type="button">Capture once</button>
+    <button class="btn outline" id="closeCameraButton" type="button">Close camera</button>
+  </div>
+</div>
+<p class="hint">Use good lighting and one item against a plain background. AI predictions can be wrong; verify the material.</p>
+<div class="message hidden" id="uploadMessage" role="status"></div>
+</div></div><div><div class="card">
+<div class="heading"><h2>AI analysis result</h2><span class="step">RESULT</span></div>
+<div class="empty" id="emptyResult" style="text-align:center;padding:40px 15px">🌿<br/><br/><strong>Your result will appear here</strong><br/><br/>Upload or capture an image, then analyze it.</div>
+<div class="hidden" id="resultContent">
+<div class="detection-preview hidden" id="detectionPreview"><img alt="Analyzed plastic image" id="detectionImage"/><svg aria-label="AI detection bounding box" id="detectionOverlay"></svg></div>
+<p class="detection-caption hidden" id="detectionCaption">The box shows the region detected by the model. The label is an AI prediction, not chemical verification.</p>
+<div class="resultbox"><div class="label" id="resultLabel">AI prediction</div><div class="result-type" id="resultType">PET</div><div id="resultSubtext">Predicted plastic category</div><div class="confrow"><span>Model confidence</span><span id="confidenceValue">0%</span></div><div class="bar"><div class="barfill" id="confidenceFill"></div></div></div>
+<div class="detail"><small>Suggested recycling route</small><strong id="routeValue">—</strong></div>
+<div class="detail"><small>Suggested software processing stages</small><strong id="suggestedStages">—</strong></div>
+<div class="detail"><small>Potential recycled output</small><strong id="processOutput">—</strong></div>
+<div class="detail"><small>Illustrative points rate</small><strong id="pointsRate">—</strong></div>
+<div class="message" id="resultNote"></div>
+</div>
+</div></div></div></section><section class="page-view hidden" id="page-deposits"><div class="card">
+<div class="heading"><h2>Deposit and processing</h2><span class="step">STEP 02</span></div>
+<p class="hint" style="margin-top:0">After confirming the plastic prediction, enter a temporary weight estimate. A weighing sensor is planned but is not connected yet. Rewards remain demo points until the simulated workflow is completed.</p>
+<div class="message" id="depositPrompt">Analyze a plastic image first to prepare a deposit.</div>
+<div class="field"><label for="weightInput">Estimated deposit weight (grams)</label><input id="weightInput" max="100000" min="0.1" placeholder="e.g. 25" step="0.1" type="number"/><small class="hint">Manual estimate only — not measured by hardware.</small></div>
+<div class="wallet-highlight" style="margin:12px 0"><div><small>Estimated reward</small><strong id="depositPointsEstimate">— points</strong></div><div class="cash"><small>Illustrative value</small><strong id="depositRupeesEstimate">₹—</strong></div></div>
+<div class="buttons"><button class="btn primary full" disabled="" id="recordDepositButton">Record deposit</button></div>
+<div class="field"><label for="depositSelect">Saved deposit</label><select id="depositSelect"><option value="">No deposits yet</option></select></div>
+<div class="stages" id="processingStages"><div class="empty">Processing stages will appear for the selected deposit.</div></div>
+<div class="buttons"><button class="btn primary full" disabled="" id="completeProcessingButton">Complete simulated processing</button></div>
+<p class="hint">Clicking complete marks the demo workflow verified and credits eligible points. It does not confirm physical processing.</p>
+<div class="message hidden" id="processingMessage"></div>
+</div></section><section class="page-view hidden" id="page-rewards"><div class="card">
+<div class="heading"><h2>Reward wallet</h2><span class="step">50 POINTS = ₹1</span></div>
+<div class="wallet-highlight"><div><small>Available points</small><strong id="walletBalance">0</strong></div><div class="cash"><small>Demo equivalent</small><strong id="walletRupees">₹0.00</strong></div></div>
+<div class="mini-grid"><div class="mini"><small>Points earned</small><strong id="walletEarned">0</strong></div><div class="mini"><small>Points redeemed</small><strong id="walletRedeemed">0</strong></div></div>
+<div class="message" id="redemptionEligibility">Minimum redemption is 2,000 points (₹40 demo equivalent).</div>
+<div class="field"><label for="redeemPoints">Points to redeem</label><input id="redeemPoints" min="2000" step="50" type="number" value="2000"/></div>
+<div class="buttons"><button class="btn primary full" id="redeemButton">Request redemption</button></div>
+<p class="hint">Only points credited after the simulated processing step count toward redemption. The rupee figure is an illustrative equivalent (50 points = ₹1), not cash or a guaranteed payout. Requests remain pending until approved in this prototype.</p>
+<div class="message hidden" id="walletMessage"></div>
+</div></section><section class="page-view hidden" id="page-history"><div class="layout"><div><div class="card">
+<div class="heading"><h2>Deposit history</h2><span class="step" id="historyCount">0 RECORDS</span></div>
+<div class="empty" id="depositHistory">No deposits recorded yet.</div>
+</div></div><div><div class="card">
+<div class="heading"><h2>Redemption history</h2></div>
+<div class="empty" id="redemptionHistory">No redemption requests yet.</div>
+</div></div></div></section><section class="page-view hidden" id="page-testing">
+<section class="card" id="evaluationDashboard">
+  <div class="heading"><h2>AI Model Monitoring &amp; Results</h2><span class="step">ADMIN ANALYTICS</span></div>
+  <p class="hint" style="margin-top:0">Every successful AI prediction is logged automatically when a user uploads or captures an image and clicks Analyze. Charts update from the recorded predictions.</p>
+  <div class="eval-grid">
+    <div class="eval-stat"><small>Total predictions logged</small><strong id="evalPredictionTotal">0</strong></div>
+    <div class="eval-stat"><small>Average model confidence</small><strong id="evalAverageConfidence">—</strong></div>
+    <div class="eval-stat"><small>Verified accuracy</small><strong id="evalVerifiedAccuracy">—</strong></div>
+  </div>
+  <div class="layout" style="margin-top:14px">
+    <div class="card" style="box-shadow:none;margin-bottom:0">
+      <div class="heading"><h2>Predictions by plastic class</h2></div>
+      <div id="predictionClassChart"><p class="empty">No predictions logged yet. Analyze an image first.</p></div>
+    </div>
+    <div class="card" style="box-shadow:none;margin-bottom:0">
+      <div class="heading"><h2>Confidence distribution</h2></div>
+      <div id="confidenceChart"><p class="empty">No predictions logged yet.</p></div>
+    </div>
+  </div>
+  <div class="card" style="box-shadow:none;margin-top:16px">
+    <div class="heading"><h2>Prediction activity</h2><span class="step">RECENT LOGS</span></div>
+    <div id="predictionTimeline"><p class="empty">No prediction activity yet.</p></div>
+  </div>
+  <div class="card" style="box-shadow:none;margin-top:16px">
+    <div class="heading"><h2>Prediction log &amp; verification</h2><span class="step">OPTIONAL GROUND TRUTH</span></div>
+    <p class="hint" style="margin-top:0">Predictions are recorded automatically. To calculate accuracy, choose the known actual class for an image. Leave it as “Not verified” when you do not know the ground truth. Correctness and accuracy are calculated automatically; no manual count entry is needed.</p>
+    <div class="eval-table-wrap"><table class="eval-table"><thead><tr><th>Date / time</th><th>Predicted class</th><th>Confidence</th><th>Actual class (optional)</th><th>Result</th></tr></thead><tbody id="predictionLogRows"></tbody></table></div>
+    <div class="buttons"><button class="btn outline" id="exportPredictionLogs" type="button">Export CSV</button><button class="btn outline" id="clearPredictionLogs" type="button">Clear prediction logs</button></div>
+    <div class="message" id="evalMessage">Prediction logging is automatic in this browser. Use labelled images or verified ground truth to measure accuracy.</div>
+  </div>
+  <div class="eval-note"><strong>Benchmark reference:</strong> Existing model evaluation reported 118 test-set images and 80.03% mAP@50. This benchmark is separate from the live prediction logs above. Prediction count and confidence are not the same as model accuracy. Logs currently use this browser's local storage; for shared, permanent admin analytics, save them through the backend database.</div>
+</section></section>
+
+
+
+
+</main>
+<footer>PlasticSense · AI-Based Plastic Waste Identification and Recycling System<br/><br/>AI predictions are estimates. Reward values are configurable demo rules, not real payments.</footer>
+</div>
+<script>
+const API_URL = "http://127.0.0.1:8000";
+const $ = id => document.getElementById(id);
+let selectedFile = null, previewUrl = null, cameraStream = null, latestDetection = null, depositsCache = [];
+
+function message(id, text, type="") {
+  const el = $(id); el.textContent = text; el.className = "message" + (type ? " " + type : ""); el.classList.remove("hidden");
+}
+function hideMessage(id) { $(id).classList.add("hidden"); }
+async function api(path, options={}) {
+  const response = await fetch(API_URL + path, options);
+  const data = await response.json().catch(() => ({}));
+  if (!response.ok) throw new Error(data.detail || data.message || `Request failed (${response.status})`);
+  return data;
+}
+function setFile(file) {
+  hideMessage("uploadMessage");
+  if (!file || !["image/jpeg","image/png","image/webp"].includes(file.type)) return message("uploadMessage","Please choose a JPG, PNG or WebP image.","error");
+  if (file.size > 10*1024*1024) return message("uploadMessage","Image must be smaller than 10 MB.","error");
+  selectedFile = file;
+  if (previewUrl) URL.revokeObjectURL(previewUrl);
+  previewUrl = URL.createObjectURL(file);
+  $("imagePreview").src = previewUrl; $("imagePreview").style.display = "block";
+  $("previewTitle").textContent = file.name || "Captured image";
+  $("previewHint").textContent = "Image ready for analysis";
+  $("chooseLabel").textContent = "Choose another image";
+  $("analyzeButton").disabled = false;
+}
+$("imageInput").addEventListener("change", e => { if (e.target.files[0]) setFile(e.target.files[0]); e.target.value=""; });
+$("dropZone").addEventListener("dragover", e => {e.preventDefault(); $("dropZone").style.borderColor="#16845b";});
+$("dropZone").addEventListener("dragleave", () => $("dropZone").style.borderColor="#c9dfd0");
+$("dropZone").addEventListener("drop", e => {e.preventDefault(); $("dropZone").style.borderColor="#c9dfd0"; if(e.dataTransfer.files[0]) setFile(e.dataTransfer.files[0]);});
+let liveDetectionActive = false;
+let liveDetectionTimer = null;
+let liveRequestInFlight = false;
+let lastLivePrediction = null;
+let liveFrameCounter = 0;
+
+function clearLiveOverlay(){
+  const canvas=$("liveOverlay");
+  const ctx=canvas.getContext("2d");
+  ctx.clearRect(0,0,canvas.width,canvas.height);
+}
+
+function stopLiveDetection(statusText="Live detection stopped."){
+  liveDetectionActive=false;
+  if(liveDetectionTimer!==null){clearTimeout(liveDetectionTimer);liveDetectionTimer=null;}
+  $("startLiveButton").textContent="Start live detection";
+  $("startLiveButton").disabled=false;
+  if($("liveStatus")) message("liveStatus",statusText);
+  clearLiveOverlay();
+}
+
+function stopCamera(){
+  stopLiveDetection("Camera closed.");
+  if(cameraStream){cameraStream.getTracks().forEach(t=>t.stop());cameraStream=null;}
+  $("cameraVideo").srcObject=null;
+  $("cameraBox").classList.add("hidden");
+  $("cameraButton").disabled=false;
+}
+
+$("cameraButton").addEventListener("click", async()=>{
+  try {
+    if(!navigator.mediaDevices?.getUserMedia) throw new Error("Camera access is unavailable. Open this site through localhost.");
+    cameraStream=await navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:"environment"}},audio:false});
+    $("cameraVideo").srcObject=cameraStream;
+    $("cameraBox").classList.remove("hidden");
+    $("cameraButton").disabled=true;
+    await $("cameraVideo").play();
+    message("liveStatus","Camera is ready. Click Start live detection.");
+  } catch(e){
+    if(cameraStream){cameraStream.getTracks().forEach(t=>t.stop());cameraStream=null;}
+    message("uploadMessage",e.message || "Could not open camera. Check browser permission.","error");
+  }
+});
+
+function drawLiveDetections(data){
+  const video=$("cameraVideo"), canvas=$("liveOverlay");
+  const width=video.clientWidth, height=video.clientHeight;
+  if(!width||!height)return;
+  const dpr=window.devicePixelRatio||1;
+  canvas.width=Math.round(width*dpr);canvas.height=Math.round(height*dpr);
+  const ctx=canvas.getContext("2d");ctx.setTransform(dpr,0,0,dpr,0,0);ctx.clearRect(0,0,width,height);
+  const sourceW=Number(data.image_width)||video.videoWidth;
+  const sourceH=Number(data.image_height)||video.videoHeight;
+  const scaleX=width/sourceW, scaleY=height/sourceH;
+  (data.detections||[]).forEach(d=>{
+    if(!Array.isArray(d.bbox)||d.bbox.length!==4)return;
+    const [x1,y1,x2,y2]=d.bbox.map(Number);
+    const x=x1*scaleX,y=y1*scaleY,w=(x2-x1)*scaleX,h=(y2-y1)*scaleY;
+    ctx.lineWidth=3;ctx.strokeStyle="#22c55e";ctx.strokeRect(x,y,w,h);
+    const label=`${d.plastic_type} ${Number(d.confidence_percent??(Number(d.confidence||0)*100)).toFixed(1)}%`;
+    ctx.font="bold 15px Segoe UI, Arial";
+    const labelWidth=ctx.measureText(label).width+12;
+    const labelY=Math.max(0,y-25);
+    ctx.fillStyle="#14532d";ctx.fillRect(Math.max(0,x),labelY,labelWidth,24);
+    ctx.fillStyle="#ffffff";ctx.fillText(label,Math.max(5,x+6),labelY+17);
+  });
+}
+
+function updateLiveResult(data){
+  const detections=Array.isArray(data.detections)?data.detections:[];
+  if(!detections.length){
+    // Clear every previous result so a false/old plastic label cannot remain visible.
+    lastLivePrediction=null;
+    latestDetection=null;
+    $("recordDepositButton").disabled=true;
+    updateRewardEstimate();
+    $("resultLabel").textContent="Live AI prediction";
+    $("resultType").textContent="No plastic detected";
+    $("resultSubtext").textContent=data.face_detected
+      ? "A face was detected, but no valid plastic item was found. Hold a plastic item in view."
+      : "Keep one plastic item clearly visible, improve lighting, or move it closer.";
+    $("confidenceValue").textContent="—";
+    $("confidenceFill").style.width="0%";
+    $("routeValue").textContent="No route assigned";
+    $("suggestedStages").textContent="No stages suggested";
+    $("processOutput").textContent="—";
+    $("pointsRate").textContent="Not eligible";
+    $("resultNote").textContent=data.note||"No valid plastic detection. AI predictions can be wrong; verify the item.";
+    $("depositPrompt").textContent="No valid plastic detection. Show a plastic item before continuing. No reward is available for this frame.";
+    $("liveStatus").textContent=data.message||"No plastic detected. Show a plastic item clearly.";
+    return;
+  }
+  const d=detections[0];lastLivePrediction=d;latestDetection=d;
+  const percent=Number(d.confidence_percent??(Number(d.confidence||0)*100));
+  $("emptyResult").classList.add("hidden");$("resultContent").classList.remove("hidden");
+  $("detectionPreview").classList.add("hidden");$("detectionCaption").classList.add("hidden");
+  $("resultLabel").textContent="Live AI prediction";
+  $("resultType").textContent=d.plastic_type;
+  $("resultSubtext").textContent=`Live camera · ${detections.length} detection${detections.length===1?"":"s"}`;
+  $("confidenceValue").textContent=percent.toFixed(2)+"%";
+  $("confidenceFill").style.width=Math.max(0,Math.min(100,percent))+"%";
+  $("routeValue").textContent=d.recycling_route||"Material assessment required";
+  $("suggestedStages").textContent=(d.suggested_stages||[]).join(" → ")||"Material assessment";
+  $("processOutput").textContent=d.output||"To be assessed";
+  $("pointsRate").textContent=d.plastic_type==="OTHER"?"Material assessment required":`${d.demo_points_per_gram??"Configured"} points per gram (demo rate)`;
+  $("resultNote").textContent=data.note||"Live AI predictions are estimates. Verify the material before recycling.";
+  $("recordDepositButton").disabled=d.plastic_type==="OTHER";
+  updateRewardEstimate();
+  $("depositPrompt").textContent=d.plastic_type==="OTHER"?"OTHER needs material assessment before a reward can be recorded.":`Live prediction: ${d.plastic_type}. Verify the item and enter an estimated weight before recording a deposit.`;
+  $("liveStatus").textContent=`Detected ${d.plastic_type} · ${percent.toFixed(1)}% confidence${detections.length>1?` · ${detections.length} objects found`:""}.`;
+}
+
+async function runLiveDetection(){
+  if(!liveDetectionActive||!cameraStream)return;
+  if(liveRequestInFlight){liveDetectionTimer=setTimeout(runLiveDetection,250);return;}
+  const video=$("cameraVideo");
+  if(!video.videoWidth||!video.videoHeight){liveDetectionTimer=setTimeout(runLiveDetection,300);return;}
+  liveRequestInFlight=true;
+  try{
+    const frameCanvas=document.createElement("canvas");
+    // Downscale large camera frames to reduce upload and inference time.
+    const maxWidth=640;const ratio=Math.min(1,maxWidth/video.videoWidth);
+    frameCanvas.width=Math.round(video.videoWidth*ratio);frameCanvas.height=Math.round(video.videoHeight*ratio);
+    frameCanvas.getContext("2d").drawImage(video,0,0,frameCanvas.width,frameCanvas.height);
+    const blob=await new Promise(resolve=>frameCanvas.toBlob(resolve,"image/jpeg",0.78));
+    if(!blob)throw new Error("Could not prepare a camera frame.");
+    const fd=new FormData();fd.append("file",blob,"plasticsense-live.jpg");
+    const data=await api("/predict",{method:"POST",body:fd});
+    if(!liveDetectionActive)return;
+    drawLiveDetections(data);updateLiveResult(data);
+    // Do not log every frame; use the existing Analyze image button for a logged prediction.
+    liveFrameCounter++;
+  }catch(e){
+    if(liveDetectionActive)message("liveStatus","Live detection error: "+e.message+". Check that the backend is running.","error");
+  }finally{
+    liveRequestInFlight=false;
+    if(liveDetectionActive)liveDetectionTimer=setTimeout(runLiveDetection,650);
+  }
+}
+
+$("startLiveButton").addEventListener("click",()=>{
+  if(!cameraStream)return message("liveStatus","Open the camera first.","error");
+  if(liveDetectionActive){stopLiveDetection("Live detection paused.");return;}
+  liveDetectionActive=true;$("startLiveButton").textContent="Stop live detection";
+  message("liveStatus","Starting live AI detection…");runLiveDetection();
+});
+
+$("closeCameraButton").addEventListener("click",stopCamera);
+$("captureButton").addEventListener("click",()=>{
+  const video=$("cameraVideo"); if(!cameraStream || !video.videoWidth) return message("uploadMessage","Wait for the camera preview, then capture.","error");
+  stopLiveDetection("Live detection stopped. Photo captured for one-time analysis.");
+  const canvas=document.createElement("canvas");canvas.width=video.videoWidth;canvas.height=video.videoHeight;canvas.getContext("2d").drawImage(video,0,0);
+  canvas.toBlob(blob=>{if(!blob)return message("uploadMessage","Could not capture image.","error");setFile(new File([blob],"plasticsense-capture.jpg",{type:"image/jpeg"}));stopCamera();message("uploadMessage","Photo captured. Click Analyze image to run AI.","success");},"image/jpeg",.92);
+});
+function drawDetectionBoxes(data) {
+  const wrap = $("detectionPreview"), img = $("detectionImage"), svg = $("detectionOverlay"), caption = $("detectionCaption");
+  if (!selectedFile || !data.image_width || !data.image_height) { wrap.classList.add("hidden"); caption.classList.add("hidden"); svg.innerHTML = ""; return; }
+  img.src = previewUrl;
+  svg.setAttribute("viewBox", `0 0 ${data.image_width} ${data.image_height}`);
+  svg.setAttribute("preserveAspectRatio", "none");
+  svg.innerHTML = "";
+  const ns = "http://www.w3.org/2000/svg";
+  (data.detections || []).forEach((d, i) => {
+    if (!Array.isArray(d.bbox) || d.bbox.length !== 4) return;
+    const [x1,y1,x2,y2] = d.bbox;
+    const rect = document.createElementNS(ns, "rect");
+    rect.setAttribute("x", x1); rect.setAttribute("y", y1);
+    rect.setAttribute("width", Math.max(0, x2-x1)); rect.setAttribute("height", Math.max(0, y2-y1));
+    rect.setAttribute("fill", "none"); rect.setAttribute("stroke", "#22c55e"); rect.setAttribute("stroke-width", Math.max(3, data.image_width * 0.004));
+    svg.appendChild(rect);
+    const label = document.createElementNS(ns, "text");
+    label.setAttribute("x", Math.max(4, x1)); label.setAttribute("y", Math.max(22, y1 - 7));
+    label.setAttribute("fill", "#ffffff"); label.setAttribute("stroke", "#14532d"); label.setAttribute("stroke-width", "0.8"); label.setAttribute("paint-order", "stroke");
+    label.setAttribute("font-size", Math.max(18, data.image_width * 0.035)); label.setAttribute("font-weight", "700");
+    label.textContent = `${d.plastic_type} ${Number(d.confidence_percent ?? d.confidence*100).toFixed(1)}%`;
+    svg.appendChild(label);
+  });
+  if ((data.detections || []).some(d => Array.isArray(d.bbox) && d.bbox.length === 4)) { wrap.classList.remove("hidden"); caption.classList.remove("hidden"); }
+  else { wrap.classList.add("hidden"); caption.classList.add("hidden"); }
+}
+function renderDetection(data) {
+  $("emptyResult").classList.add("hidden");$("resultContent").classList.remove("hidden");
+  drawDetectionBoxes(data);
+  if(!data.detections?.length){latestDetection=null;updateRewardEstimate();$("resultLabel").textContent="No detection";$("resultType").textContent="No plastic detected";$("resultSubtext").textContent="No plastic object was detected in this image.";$("confidenceValue").textContent="—";$("confidenceFill").style.width="0%";$("routeValue").textContent="No route assigned";$("suggestedStages").textContent="No stages suggested";$("pointsRate").textContent="Not eligible";$("resultNote").textContent="No detection does not prove the image contains no plastic. Try a clear image with one item."; $("recordDepositButton").disabled=true; $("depositPrompt").textContent="No plastic prediction available. Analyze a suitable image first.";return;}
+  const d=data.detections[0]; latestDetection=d;
+  const percent=Number(d.confidence_percent ?? d.confidence*100);
+  $("resultLabel").textContent="AI prediction";$("resultType").textContent=d.plastic_type;$("resultSubtext").textContent=data.detections.length>1?`${data.detections.length} detections · showing the highest-ranked result`:"Predicted plastic category";
+  $("confidenceValue").textContent=percent.toFixed(2)+"%";$("confidenceFill").style.width=Math.max(0,Math.min(100,percent))+"%";
+  $("routeValue").textContent=d.recycling_route || "Material assessment required";$("suggestedStages").textContent=(d.suggested_stages||[]).join(" → ") || "Material assessment";
+  $("processOutput").textContent=d.output||"To be assessed";
+  $("pointsRate").textContent=d.plastic_type==="OTHER"?"Material assessment required":`${d.demo_points_per_gram ?? "Configured"} points per gram (demo rate)`;
+  $("resultNote").textContent=data.note || "AI predictions are estimates. Verify material before recycling.";
+  $("recordDepositButton").disabled=d.plastic_type==="OTHER";
+  updateRewardEstimate();
+  $("depositPrompt").textContent=d.plastic_type==="OTHER"?"OTHER needs material assessment before a reward can be recorded.":`Ready to record a ${d.plastic_type} deposit. Enter an estimated weight in grams.`;
+}
+function updateRewardEstimate(){
+  const pointsEl=$("depositPointsEstimate"), rupeesEl=$("depositRupeesEstimate");
+  const weight=Number($("weightInput").value);
+  if(!latestDetection || latestDetection.plastic_type==="OTHER" || !Number.isFinite(weight) || weight<=0){
+    pointsEl.textContent="— points";rupeesEl.textContent="₹—";return;
+  }
+  const rate=Number(latestDetection.demo_points_per_gram||0);
+  const points=Math.max(0.5,Math.round(weight*rate*2)/2);
+  pointsEl.textContent=`${Number.isInteger(points)?points:points.toFixed(1)} points`;
+  rupeesEl.textContent="₹"+(points/50).toFixed(2);
+}
+$("weightInput").addEventListener("input",updateRewardEstimate);
+
+$("analyzeButton").addEventListener("click",async()=>{
+  if(!selectedFile)return; $("analyzeButton").disabled=true;$("analyzeButton").textContent="Analyzing…";message("uploadMessage","Sending image to PlasticSense AI…");
+  try{const fd=new FormData();fd.append("file",selectedFile);const data=await api("/predict",{method:"POST",body:fd});renderDetection(data);logPrediction(data);message("uploadMessage",data.message || "Analysis complete.","success");}
+  catch(e){message("uploadMessage","Could not analyze image: "+e.message,"error");}
+  finally{$("analyzeButton").disabled=!selectedFile;$("analyzeButton").textContent="Analyze image →";}
+});
+$("recordDepositButton").addEventListener("click",async()=>{
+  if(!latestDetection)return;
+  const weight=Number($("weightInput").value);
+  if(!Number.isFinite(weight)||weight<=0)return message("processingMessage","Enter a valid weight in grams.","error");
+  $("recordDepositButton").disabled=true;
+  try{
+    const data=await api("/deposits",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({plastic_type:latestDetection.plastic_type,weight_grams:weight,confidence_percent:Number(latestDetection.confidence_percent ?? latestDetection.confidence*100)})});
+    message("processingMessage",data.message,"success");$("weightInput").value="";updateRewardEstimate();await refreshAll();$("depositSelect").value=data.deposit.id;renderSelectedDeposit();
+  }catch(e){message("processingMessage","Could not record deposit: "+e.message,"error");}
+  finally{$("recordDepositButton").disabled=!latestDetection || latestDetection.plastic_type==="OTHER";}
+});
+function renderSelectedDeposit(){
+  const id=$("depositSelect").value;const d=depositsCache.find(x=>x.id===id);const wrap=$("processingStages");
+  if(!d){wrap.innerHTML='<div class="empty">Processing stages will appear for the selected deposit.</div>';$("completeProcessingButton").disabled=true;return;}
+  wrap.innerHTML="";
+  (d.processing_stages||[]).forEach(stage=>{
+    const done=(d.completed_stages||[]).includes(stage);
+    const row=document.createElement("div");row.className="stage";
+    const icon=document.createElement("span");icon.className="stage-icon";icon.textContent=done?"✓":"⚙";
+    const text=document.createElement("span");text.textContent=stage;
+    const pill=document.createElement("span");pill.className="pill "+(done?"green":"");pill.textContent=done?"Complete":"Simulated";
+    row.append(icon,text,pill);wrap.appendChild(row);
+  });
+  const status=document.createElement("div");status.className="message";status.textContent="Status: "+d.status.replaceAll("_"," ")+" · "+(d.processing_mode||"simulated");wrap.appendChild(status);
+  $("completeProcessingButton").disabled=d.status==="processed_verified";
+  $("completeProcessingButton").textContent=d.status==="processed_verified"?"Processing verified":"Complete simulated processing";
+}
+$("depositSelect").addEventListener("change",renderSelectedDeposit);
+$("completeProcessingButton").addEventListener("click",async()=>{
+  const id=$("depositSelect").value;if(!id)return;
+  if(!confirm("Complete the simulated software workflow and credit eligible demo points? This does not confirm physical recycling."))return;
+  $("completeProcessingButton").disabled=true;
+  try{const data=await api(`/deposits/${encodeURIComponent(id)}/process`,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({verified:true})});message("processingMessage",data.message+" This is a software simulation.","success");await refreshAll();$("depositSelect").value=id;renderSelectedDeposit();}
+  catch(e){message("processingMessage","Could not complete processing: "+e.message,"error");$("completeProcessingButton").disabled=false;}
+});
+$("redeemButton").addEventListener("click",async()=>{
+  const points=Number($("redeemPoints").value);
+  if(!Number.isInteger(points)||points<2000||points%50!==0)return message("walletMessage","Enter at least 2,000 points, in multiples of 50.","error");
+  $("redeemButton").disabled=true;
+  try{const data=await api("/redeem",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({points})});message("walletMessage",data.message+" No real payment is made.","success");await refreshAll();}
+  catch(e){message("walletMessage",e.message,"error");}
+  finally{$("redeemButton").disabled=false;}
+});
+function fmtDate(value){try{return new Date(value).toLocaleString();}catch{return value||"";}}
+async function refreshAll(){
+  const [walletData,depositData,redemptionData]=await Promise.all([api("/wallet"),api("/deposits"),api("/redemptions")]);
+  depositsCache=depositData.deposits||[];
+  $("walletBalance").textContent=walletData.points_balance??0;$("walletRupees").textContent="₹"+Number(walletData.balance_value_rupees||0).toFixed(2);
+  $("walletEarned").textContent=walletData.points_earned??0;$("walletRedeemed").textContent=walletData.points_redeemed??0;
+  $("statDeposits").textContent=depositsCache.length;
+  $("statWeight").textContent=(depositsCache.reduce((sum,d)=>sum+Number(d.weight_grams||0),0)).toLocaleString(undefined,{maximumFractionDigits:1})+" g";
+  $("statPoints").textContent=walletData.points_balance??0;$("statValue").textContent="₹"+Number(walletData.balance_value_rupees||0).toFixed(2);
+  $("redemptionEligibility").textContent=walletData.redemption_eligible?"You have reached the 2,000-point threshold and can request a demo redemption.":"You need "+Math.max(0,2000-(walletData.points_balance||0))+" more points to reach the 2,000-point redemption threshold.";
+  const current=$("depositSelect").value;
+  $("depositSelect").innerHTML="";
+  if(!depositsCache.length){$("depositSelect").add(new Option("No deposits yet",""));}
+  else{depositsCache.forEach(d=>{$("depositSelect").add(new Option(`${d.plastic_type} · ${d.weight_grams} g · ${d.status.replaceAll("_"," ")}`,d.id));});}
+  if(depositsCache.some(d=>d.id===current))$("depositSelect").value=current;
+  $("historyCount").textContent=`${depositsCache.length} RECORD${depositsCache.length===1?"":"S"}`;
+  const history=$("depositHistory");history.innerHTML="";
+  if(!depositsCache.length)history.textContent="No deposits recorded yet.";
+  [...depositsCache].reverse().forEach(d=>{
+    const row=document.createElement("div");row.className="history-item";const left=document.createElement("div");left.textContent=`${d.plastic_type} · ${d.weight_grams} g`;
+    const small=document.createElement("small");small.textContent=`${d.status.replaceAll("_"," ")} · ${fmtDate(d.created_at)} · ${d.recycling_route}`;left.appendChild(small);
+    const right=document.createElement("div");right.className="points";right.textContent=`+${d.points_credited||0} pts`;row.append(left,right);history.appendChild(row);
+  });
+  const redemptions=redemptionData.redemptions||[];const rh=$("redemptionHistory");rh.innerHTML="";
+  if(!redemptions.length)rh.textContent="No redemption requests yet.";
+  [...redemptions].reverse().forEach(r=>{const row=document.createElement("div");row.className="history-item";const left=document.createElement("div");left.textContent=`${r.points_used} points`;
+    const small=document.createElement("small");small.textContent=`${r.status.replaceAll("_"," ")} · ${fmtDate(r.created_at)}`;left.appendChild(small);
+    const right=document.createElement("div");right.className="points";right.textContent="₹"+Number(r.amount_rupees||0).toFixed(2);row.append(left,right);rh.appendChild(row);});
+  renderSelectedDeposit();
+}
+async function checkBackend(){
+  try{await api("/health");$("statusText").textContent="API connected";$("statusDot").style.background="#16845b";await refreshAll();}
+  catch(e){$("statusText").textContent="API offline";$("statusDot").style.background="#d65a48";message("uploadMessage","Backend is unavailable. Start FastAPI on http://127.0.0.1:8000. Details: "+e.message,"error");}
+}
+
+let selectedRole = "user";
+function showLogin(role="user") {
+  selectedRole = role;
+  $("homePage").classList.add("hidden");
+  $("loginPage").classList.remove("hidden");
+  $("userRoleButton").classList.toggle("active",role==="user");
+  $("adminRoleButton").classList.toggle("active",role==="admin");
+  $("loginTitle").textContent = role==="admin" ? "Administrator sign in" : "User sign in";
+  $("authHeading").textContent = role==="admin" ? "Manage the PlasticSense platform." : "Your recycling dashboard starts here.";
+  $("authDescription").textContent = role==="admin" ? "Use the administrator entry point to review system activity and evaluation results." : "Sign in to explore AI identification, deposit tracking and reward points.";
+  $("loginSubmit").textContent = role==="admin" ? "Continue to admin dashboard →" : "Continue to user dashboard →";
+  $("authMessage").textContent = "Prototype login only: this page currently demonstrates navigation, not secure authentication. Connect backend authentication before using real accounts.";
+  window.scrollTo({top:0,behavior:"smooth"});
+}
+function showHome() { $("dashboardApp").classList.add("hidden"); $("publicApp").classList.remove("hidden"); $("loginPage").classList.add("hidden"); $("homePage").classList.remove("hidden"); window.scrollTo({top:0,behavior:"smooth"}); }
+function openDashboard() {
+  $("publicApp").classList.add("hidden"); $("dashboardApp").classList.remove("hidden");
+  $("dashboardWelcome").textContent = selectedRole==="admin" ? "Admin view · PlasticSense management dashboard (demo)" : "User view · Your PlasticSense recycling dashboard";
+  $("dashboardApp").setAttribute("data-role",selectedRole);
+
+  // AI Testing & Results is an admin-only page in this demo.
+  const testingLink = document.querySelector('.app-nav-link[data-page="testing"]');
+  if (testingLink) testingLink.classList.toggle("hidden", selectedRole !== "admin");
+
+  // Always land on Overview after login; users must not be left on the testing page.
+  showAppPage("overview");
+  window.scrollTo({top:0,behavior:"smooth"});
+  checkBackend();
+}
+$("navLoginButton").addEventListener("click",()=>showLogin("user"));
+$("heroGetStarted").addEventListener("click",()=>showLogin("user"));
+$("ctaLoginButton").addEventListener("click",()=>showLogin("user"));
+$("userRoleButton").addEventListener("click",()=>showLogin("user"));
+$("adminRoleButton").addEventListener("click",()=>showLogin("admin"));
+$("backHomeButton").addEventListener("click",showHome);
+$("homeNavButton").addEventListener("click",showHome);
+$("switchRoleButton").addEventListener("click",()=>{ $("dashboardApp").classList.add("hidden"); $("publicApp").classList.remove("hidden"); showLogin(selectedRole==="user"?"admin":"user"); });
+$("logoutButton").addEventListener("click",showHome);
+$("loginForm").addEventListener("submit",e=>{e.preventDefault(); if(!$ ("loginEmail").value.trim() || !$ ("loginPassword").value) return; openDashboard(); });
+
+const evalClasses=["PET","HDPE","PVC","LDPE","PP","PS","OTHER"];
+const predictionLogKey="plasticsense_prediction_logs_v1";
+function readPredictionLogs(){try{const v=JSON.parse(localStorage.getItem(predictionLogKey)||"[]");return Array.isArray(v)?v:[]}catch{return []}}
+function writePredictionLogs(rows){localStorage.setItem(predictionLogKey,JSON.stringify(rows))}
+function logPrediction(data){
+  const detections=Array.isArray(data?.detections)?data.detections:[];
+  const best=detections[0];
+  const row={
+    id:(Date.now().toString(36)+"-"+Math.random().toString(36).slice(2,8)),
+    timestamp:new Date().toISOString(),
+    predicted:best?.plastic_type||"No detection",
+    confidence:best?Number(best.confidence_percent ?? (Number(best.confidence||0)*100)):null,
+    actual:"",
+    source:selectedFile?.name||"Uploaded/captured image"
+  };
+  const rows=readPredictionLogs();rows.unshift(row);writePredictionLogs(rows.slice(0,500));
+  renderPredictionAnalytics();
+}
+function formatLogDate(value){try{return new Date(value).toLocaleString()}catch{return value||"—"}}
+function percent(value){return Number.isFinite(value)?value.toFixed(1)+"%":"—"}
+function makeBar(label,value,max,detail=""){
+  const width=max>0?Math.max(0,Math.min(100,value/max*100)):0;
+  const wrap=document.createElement("div");wrap.style.margin="11px 0";
+  const head=document.createElement("div");head.style.display="flex";head.style.justifyContent="space-between";head.style.gap="10px";head.style.fontSize="12px";head.style.marginBottom="5px";
+  const name=document.createElement("strong");name.textContent=label;
+  const number=document.createElement("span");number.textContent=detail||String(value);
+  head.append(name,number);
+  const track=document.createElement("div");track.style.height="10px";track.style.background="#eaf1ec";track.style.borderRadius="20px";track.style.overflow="hidden";
+  const fill=document.createElement("div");fill.style.height="100%";fill.style.width=width+"%";fill.style.background="#16845b";fill.style.borderRadius="20px";track.appendChild(fill);
+  wrap.append(head,track);return wrap;
+}
+function renderPredictionAnalytics(){
+  const rows=readPredictionLogs();
+  $("evalPredictionTotal").textContent=rows.length;
+  const confidenceRows=rows.filter(r=>r.confidence!==null&&r.confidence!==""&&Number.isFinite(Number(r.confidence))&&r.predicted!=="No detection");
+  $("evalAverageConfidence").textContent=confidenceRows.length?percent(confidenceRows.reduce((sum,r)=>sum+Number(r.confidence),0)/confidenceRows.length):"—";
+  const verified=rows.filter(r=>r.actual);
+  const correct=verified.filter(r=>r.actual===r.predicted).length;
+  $("evalVerifiedAccuracy").textContent=verified.length?percent(correct/verified.length*100):"—";
+
+  const classChart=$("predictionClassChart");classChart.replaceChildren();
+  const classCounts={};evalClasses.forEach(c=>classCounts[c]=0);
+  rows.forEach(r=>{if(Object.prototype.hasOwnProperty.call(classCounts,r.predicted))classCounts[r.predicted]++;else classCounts[r.predicted]=(classCounts[r.predicted]||0)+1});
+  const maxClass=Math.max(1,...Object.values(classCounts));
+  if(!rows.length)classChart.innerHTML='<p class="empty">No predictions logged yet. Analyze an image first.</p>';
+  else Object.entries(classCounts).forEach(([name,count])=>classChart.appendChild(makeBar(name,count,maxClass,`${count} prediction${count===1?"":"s"}`)));
+
+  const confChart=$("confidenceChart");confChart.replaceChildren();
+  const buckets=[{name:"0–59%",min:0,max:60,count:0},{name:"60–69%",min:60,max:70,count:0},{name:"70–79%",min:70,max:80,count:0},{name:"80–89%",min:80,max:90,count:0},{name:"90–100%",min:90,max:101,count:0}];
+  confidenceRows.forEach(r=>{const c=Number(r.confidence);const b=buckets.find(x=>c>=x.min&&c<x.max);if(b)b.count++});
+  if(!confidenceRows.length)confChart.innerHTML='<p class="empty">Confidence data will appear after predictions are logged.</p>';
+  else buckets.forEach(b=>confChart.appendChild(makeBar(b.name,b.count,Math.max(1,...buckets.map(x=>x.count)),`${b.count} image${b.count===1?"":"s"}`)));
+
+  const timeline=$("predictionTimeline");timeline.replaceChildren();
+  const recent=rows.slice(0,8);
+  if(!recent.length)timeline.innerHTML='<p class="empty">No prediction activity yet.</p>';
+  else recent.forEach(r=>{
+    const item=document.createElement("div");item.className="history-item";
+    const left=document.createElement("div");left.textContent=r.predicted;
+    const small=document.createElement("small");small.textContent=formatLogDate(r.timestamp)+" · "+(r.source||"Image");left.appendChild(small);
+    const right=document.createElement("div");right.className="points";right.textContent=r.confidence===null?"No detection":percent(Number(r.confidence))+" confidence";
+    item.append(left,right);timeline.appendChild(item);
+  });
+
+  const tbody=$("predictionLogRows");tbody.replaceChildren();
+  if(!rows.length){const tr=document.createElement("tr"),td=document.createElement("td");td.colSpan=5;td.textContent="No predictions logged yet. Go to AI Classification, upload/capture an image, and click Analyze image.";td.style.whiteSpace="normal";tr.appendChild(td);tbody.appendChild(tr);}
+  rows.forEach(r=>{
+    const tr=document.createElement("tr");
+    const date=document.createElement("td");date.textContent=formatLogDate(r.timestamp);tr.appendChild(date);
+    const predicted=document.createElement("td");predicted.textContent=r.predicted;tr.appendChild(predicted);
+    const conf=document.createElement("td");conf.textContent=r.confidence===null?"—":percent(Number(r.confidence));tr.appendChild(conf);
+    const actualCell=document.createElement("td"),select=document.createElement("select");select.style.maxWidth="145px";select.style.padding="7px";select.style.border="1px solid var(--border)";select.style.borderRadius="7px";
+    [["","Not verified"],...evalClasses.map(c=>[c,c])].forEach(([v,label])=>select.add(new Option(label,v)));
+    select.value=r.actual||"";select.setAttribute("aria-label","Actual class for prediction "+r.id);
+    select.addEventListener("change",()=>{const all=readPredictionLogs();const target=all.find(x=>x.id===r.id);if(target){target.actual=select.value;writePredictionLogs(all);renderPredictionAnalytics()}});
+    actualCell.appendChild(select);tr.appendChild(actualCell);
+    const result=document.createElement("td");
+    if(!r.actual)result.textContent="Not verified";
+    else{result.textContent=r.actual===r.predicted?"Correct":"Incorrect";result.style.color=r.actual===r.predicted?"#16845b":"#b9382b";result.style.fontWeight="800"}
+    tr.appendChild(result);tbody.appendChild(tr);
+  });
+  $("evalMessage").textContent=verified.length
+    ? `Automatically calculated from ${verified.length} verified image${verified.length===1?"":"s"}: ${correct} correct, ${verified.length-correct} incorrect · ${percent(correct/verified.length*100)} accuracy.`
+    : "Predictions are logged automatically. Choose an actual class for labelled images to calculate verified accuracy.";
+  $("evalMessage").className="message";
+}
+$("exportPredictionLogs").addEventListener("click",()=>{
+  const rows=readPredictionLogs();if(!rows.length){$("evalMessage").textContent="There are no prediction logs to export yet.";$("evalMessage").className="message error";return}
+  const quote=v=>'"'+String(v??"").replaceAll('"','""')+'"';
+  const csv=[["Timestamp","Image source","Predicted class","Confidence (%)","Actual class","Result"],...rows.map(r=>[r.timestamp,r.source,r.predicted,r.confidence??"",r.actual||"",!r.actual?"Not verified":r.actual===r.predicted?"Correct":"Incorrect"])].map(row=>row.map(quote).join(",")).join("\r\n");
+  const url=URL.createObjectURL(new Blob([csv],{type:"text/csv;charset=utf-8"}));const a=document.createElement("a");a.href=url;a.download="plasticsense_prediction_logs.csv";a.click();URL.revokeObjectURL(url);
+});
+$("clearPredictionLogs").addEventListener("click",()=>{
+  if(!confirm("Clear all locally stored prediction logs? This cannot be undone."))return;
+  localStorage.removeItem(predictionLogKey);renderPredictionAnalytics();$("evalMessage").textContent="Prediction logs cleared from this browser.";$("evalMessage").className="message success";
+});
+
+
+// Separate in-app pages: only the selected page is shown.
+function showAppPage(pageName) {
+  const allowed = ["overview","classification","deposits","rewards","history","testing"];
+  // Prevent the user role from opening the admin testing page through normal navigation.
+  if (pageName === "testing" && $("dashboardApp").getAttribute("data-role") !== "admin") {
+    pageName = "overview";
+  }
+  if (!allowed.includes(pageName)) pageName = "overview";
+  allowed.forEach(name => {
+    const section = document.getElementById("page-" + name);
+    if (section) section.classList.toggle("hidden", name !== pageName);
+  });
+  document.querySelectorAll(".app-nav-link").forEach(button => {
+    const active = button.dataset.page === pageName;
+    button.classList.toggle("active", active);
+    button.setAttribute("aria-current", active ? "page" : "false");
+  });
+  window.scrollTo({top:0,behavior:"smooth"});
+  if (pageName === "overview") checkBackend();
+  if (pageName === "rewards" || pageName === "history" || pageName === "deposits") {
+    refreshAll().catch(error => {
+      if (pageName === "rewards") message("walletMessage","Could not refresh wallet: " + error.message,"error");
+      else message("processingMessage","Could not refresh deposit data: " + error.message,"error");
+    });
+  }
+}
+document.querySelectorAll(".app-nav-link").forEach(button => {
+  button.addEventListener("click", () => showAppPage(button.dataset.page));
+});
+
+renderPredictionAnalytics();
+window.addEventListener("beforeunload",stopCamera);
+
+// Start the authenticated demo dashboard on its overview page.
+showAppPage('overview');
+</script>
+</body>
+</html>
