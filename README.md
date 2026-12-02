@@ -6,7 +6,7 @@ An end-to-end smart plastic recycling kiosk prototype that integrates **YOLO11s*
 
 ## Project Overview
 
-Mixed plastic waste degrades recycling efficiency because different polymer resins require distinct processing pathways. **PlasticSense** automates waste segregation at the point of collection using a low-cost kiosk prototype (built under ₹2,000):
+Mixed plastic waste degrades recycling efficiency because different polymer resins require distinct processing pathways. **PlasticSense** automates waste segregation at the point of collection using a low-cost kiosk prototype:
 
 1. **Detection & Capture:** An IR proximity sensor detects deposited items and triggers a webcam to capture an image.
 2. **6-Class Polymer Identification:** A **YOLO11s** computer vision model classifies the plastic into one of six resin codes (**PET, HDPE, LDPE, PVC, PP, PS**) with a confidence score.
